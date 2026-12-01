@@ -1,65 +1,69 @@
 import fs from "node:fs";
 import sjson from "secure-json-parse";
 import bourne from "@hapi/bourne";
-import { bench, run, group } from "mitata";
+import { bench, run, group, summary } from "mitata";
 import { destr, safeDestr } from "../dist/index.mjs";
 
 function addBench(name, val) {
   group(name, () => {
-    bench("destr", () => {
-      destr(val);
-    }).baseline();
-    bench("JSON.parse", () => {
-      JSON.parse(val);
-    });
-    bench("safeDestr", () => {
-      safeDestr(val);
-    });
-    bench("sjson", () => {
-      sjson.parse(val);
-    });
-    bench("@hapi/bourne", () => {
-      bourne.parse(val);
+    summary(() => {
+      bench("destr", () => {
+        destr(val);
+      }).baseline();
+      bench("JSON.parse", () => {
+        JSON.parse(val);
+      });
+      bench("safeDestr", () => {
+        safeDestr(val);
+      });
+      bench("sjson", () => {
+        sjson.parse(val);
+      });
+      bench("@hapi/bourne", () => {
+        bourne.parse(val);
+      });
     });
   });
 }
 
 function addTryCatchBench(name, val) {
   group(name, () => {
-    bench("destr", () => {
-      try {
-        destr(val);
-      } catch {
-        return val;
-      }
-    }).baseline();
-    bench("JSON.parse (try-catch)", () => {
-      try {
-        JSON.parse(val);
-      } catch {
-        return val;
-      }
-    });
-    bench("safeDestr", () => {
-      try {
-        safeDestr(val);
-      } catch {
-        return val;
-      }
-    });
-    bench("sjson (try-catch)", () => {
-      try {
-        sjson.parse(val);
-      } catch {
-        return val;
-      }
-    });
-    bench("@hapi/bourne", () => {
-      try {
-        bourne.parse(val);
-      } catch {
-        return val;
-      }
+    summary(() => {
+      bench("destr", () => {
+        try {
+          destr(val);
+        } catch {
+          return val;
+        }
+      }).baseline();
+      bench("JSON.parse (try-catch)", () => {
+        try {
+          JSON.parse(val);
+        } catch {
+          return val;
+        }
+      });
+      bench("safeDestr", () => {
+        try {
+          safeDestr(val);
+        } catch {
+          return val;
+        }
+      });
+      bench("sjson (try-catch)", () => {
+        try {
+          sjson.parse(val);
+        } catch {
+          return val;
+        }
+      });
+      bench("@hapi/bourne", () => {
+        try {
+          bourne.parse(val);
+        } catch {
+          return val;
+        }
+      });
     });
   });
 }
