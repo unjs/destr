@@ -102,6 +102,8 @@ destr(input);
 
 When using `safeDestr` it will throw an error if the input is not a valid JSON string or parsing fails. (non string values and built-ins will be still returned as-is)
 
+Note that a small set of keyword strings is converted before the strict check, so they do not throw even though some of them are not valid JSON: `"true"`, `"false"` and `"null"` (valid JSON literals) as well as `"undefined"`, `"NaN"`, `"Infinity"` and `"-Infinity"`. Matching is case-insensitive and ignores surrounding whitespace, so `safeDestr("TRUE")` returns `true` and `safeDestr("undefined")` returns `undefined`. Any other non-JSON string, e.g. `"nul"`, throws.
+
 ```js
 // Returns "[foo"
 destr("[foo");
