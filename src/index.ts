@@ -34,6 +34,8 @@ export function destr<T = unknown>(value: any, options: Options = {}): T {
     return value;
   }
   if (
+    !options.strict &&
+    value.length > 1 &&
     value[0] === '"' &&
     value[value.length - 1] === '"' &&
     value.indexOf("\\") === -1
