@@ -65,6 +65,14 @@ describe("destr", () => {
     expect(destr('"a\\nb"')).toBe("a\nb");
   });
 
+  it("does not treat malformed quoted strings as JSON strings", () => {
+    expect(destr('"')).toBe('"');
+    expect(destr('"a" "b"')).toBe('"a" "b"');
+    expect(destr('"a"b"')).toBe('"a"b"');
+    expect(() => safeDestr('"')).toThrow();
+    expect(() => safeDestr('"a" "b"')).toThrow();
+  });
+
   it("parses valid JSON texts", () => {
     const testCases: Array<{ input: string; output: unknown }> = [
       { input: "{}", output: {} },
