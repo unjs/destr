@@ -1,14 +1,14 @@
 import fs from "node:fs";
 import sjson from "secure-json-parse";
 import bourne from "@hapi/bourne";
-import { bench, run, group, baseline } from "mitata";
+import { bench, run, group } from "mitata";
 import { destr, safeDestr } from "../dist/index.mjs";
 
 function addBench(name, val) {
   group(name, () => {
-    baseline("destr", () => {
+    bench("destr", () => {
       destr(val);
-    });
+    }).baseline();
     bench("JSON.parse", () => {
       JSON.parse(val);
     });
@@ -26,13 +26,13 @@ function addBench(name, val) {
 
 function addTryCatchBench(name, val) {
   group(name, () => {
-    baseline("destr", () => {
+    bench("destr", () => {
       try {
         destr(val);
       } catch {
         return val;
       }
-    });
+    }).baseline();
     bench("JSON.parse (try-catch)", () => {
       try {
         JSON.parse(val);
