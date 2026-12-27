@@ -119,6 +119,10 @@ describe("destr", () => {
       { input: '"     ' },
       { input: "[1,2,3]?" },
       { input: "invalid JSON text" },
+      // Not a single JSON string: must not be unwrapped by the fast path
+      { input: '"' },
+      { input: '"a" "b"' },
+      { input: '"a\nb"' },
     ];
 
     for (const testCase of testCases) {
@@ -129,6 +133,7 @@ describe("destr", () => {
   it("parses valid string as is with fast path", () => {
     const testCases = [
       { input: '"Hello"', output: "Hello" },
+      { input: '""', output: "" },
       { input: ' "Hello" ', output: "Hello" },
       { input: ' "Invalid', output: ' "Invalid' },
     ];
@@ -146,6 +151,9 @@ describe("destr", () => {
       { input: "[1,2,3]?", output: "Unexpected non-whitespace character" },
       { input: "invalid JSON text", output: "Invalid JSON" },
       { input: ' "Invalid', output: "Unterminated string in JSON at position" },
+      { input: '"', output: "Unterminated string in JSON at position" },
+      { input: '"a" "b"', output: "Unexpected non-whitespace character" },
+      { input: '"a\nb"', output: "Bad control character in string literal" },
     ];
 
     for (const testCase of testCases) {
