@@ -34,9 +34,16 @@ export function destr<T = unknown>(value: any, options: Options = {}): T {
     return value;
   }
   if (
+    value.length > 1 &&
     value[0] === '"' &&
     value[value.length - 1] === '"' &&
-    value.indexOf("\\") === -1
+    // The closing quote must be the first quote after the opening one,
+    // otherwise this is not a single JSON string (e.g. `"a" "b"` or `"`).
+    value.indexOf('"', 1) === value.length - 1 &&
+    value.indexOf("\\") === -1 &&
+    // Unescaped control characters are not valid inside a JSON string.
+    // eslint-disable-next-line no-control-regex
+    !/[\u0000-\u001F]/.test(value)
   ) {
     return value.slice(1, -1) as T;
   }
