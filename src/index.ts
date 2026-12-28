@@ -26,7 +26,7 @@ function warnKeyDropped(key: string): void {
 }
 
 export type Options = {
-  strict?: boolean;
+  strict?: boolean; reviver?: (key: string, value: any) => any;
 };
 
 export function destr<T = unknown>(value: any, options: Options = {}): T {
@@ -81,9 +81,9 @@ export function destr<T = unknown>(value: any, options: Options = {}): T {
       if (options.strict) {
         throw new Error("[destr] Possible prototype pollution");
       }
-      return JSON.parse(value, jsonParseTransform);
+      return JSON.parse(value, (key, val) => options.reviver ? options.reviver(key, jsonParseTransform(key, val)) : jsonParseTransform(key, val));
     }
-    return JSON.parse(value);
+    return JSON.parse(value, options.reviver);
   } catch (error) {
     if (options.strict) {
       throw error;
