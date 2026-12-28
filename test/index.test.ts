@@ -198,3 +198,13 @@ describe("destr", () => {
     }
   });
 });
+describe("reviver", () => {
+  it("revives dates", () => {
+    const result = destr<{ at: Date }>('{"at":"2026-01-02T03:04:05.000Z"}', {
+      reviver: (key, value) =>
+        key === "at" ? new Date(value as string) : value,
+    });
+    expect(result.at).toBeInstanceOf(Date);
+    expect(result.at.toISOString()).toBe("2026-01-02T03:04:05.000Z");
+  });
+});
