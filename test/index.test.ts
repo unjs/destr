@@ -117,6 +117,8 @@ describe("destr", () => {
       { input: "{     " },
       { input: "[     " },
       { input: '"     ' },
+      { input: '"' },
+      { input: '"a"b"' },
       { input: "[1,2,3]?" },
       { input: "invalid JSON text" },
     ];
@@ -143,6 +145,8 @@ describe("destr", () => {
       { input: "{     ", output: "Expected property name or" },
       { input: "[     ", output: "Unexpected end of JSON input" },
       { input: '"     ', output: "Unterminated string in JSON at position" },
+      { input: '"', output: "Unterminated string in JSON at position" },
+      { input: '"a"b"', output: "Unexpected non-whitespace character" },
       { input: "[1,2,3]?", output: "Unexpected non-whitespace character" },
       { input: "invalid JSON text", output: "Invalid JSON" },
       { input: ' "Invalid', output: "Unterminated string in JSON at position" },
