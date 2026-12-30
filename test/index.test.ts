@@ -129,6 +129,10 @@ describe("destr", () => {
   it("parses valid string as is with fast path", () => {
     const testCases = [
       { input: '"Hello"', output: "Hello" },
+      { input: '""', output: "" },
+      // A lone quote, or quotes inside the value, are not valid JSON strings
+      { input: '"', output: '"' },
+      { input: '"a"b"', output: '"a"b"' },
       { input: ' "Hello" ', output: "Hello" },
       { input: ' "Invalid', output: ' "Invalid' },
     ];
