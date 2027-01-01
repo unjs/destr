@@ -69,6 +69,19 @@ export function destr<T = unknown>(value: any, options: Options = {}): T {
     }
   }
 
+  // An integer string beyond the safe range would silently lose precision
+  // when parsed as a Number (e.g. "9007199254740993" -> 9007199254740992),
+  // so keep it as a string instead of corrupting it.
+  if (/^-?\d+$/.test(_value)) {
+    const integer = BigInt(_value);
+    if (
+      integer > BigInt(Number.MAX_SAFE_INTEGER) ||
+      integer < BigInt(Number.MIN_SAFE_INTEGER)
+    ) {
+      return _value as T;
+    }
+  }
+
   if (!JsonSigRx.test(value)) {
     if (options.strict) {
       throw new SyntaxError("[destr] Invalid JSON");

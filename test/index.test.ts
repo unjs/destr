@@ -186,6 +186,7 @@ describe("destr", () => {
       { input: "-9", output: -9 },
       { input: "0.30000000000000004", output: 0.300_000_000_000_000_04 },
       { input: "9007199254740991", output: 9_007_199_254_740_991 },
+      { input: "-9007199254740991", output: -9_007_199_254_740_991 },
       { input: "9e2", output: 900 },
       { input: "9e+2", output: 900 },
       { input: "9e-2", output: 0.09 },
@@ -196,5 +197,14 @@ describe("destr", () => {
     for (const testCase of testCases) {
       expect(destr(testCase.input)).toStrictEqual(testCase.output);
     }
+  });
+
+  it("keeps integer strings beyond the safe range as strings", () => {
+    // Parsing these as Numbers would silently change their value.
+    expect(destr("9007199254740992")).toStrictEqual("9007199254740992");
+    expect(destr("9007199254740993")).toStrictEqual("9007199254740993");
+    expect(destr("-9007199254740993")).toStrictEqual("-9007199254740993");
+    expect(safeDestr("9007199254740993")).toStrictEqual("9007199254740993");
+    expect(destr(" 9007199254740993 ")).toStrictEqual("9007199254740993");
   });
 });
