@@ -119,6 +119,8 @@ describe("destr", () => {
       { input: '"     ' },
       { input: "[1,2,3]?" },
       { input: "invalid JSON text" },
+      { input: '"a", "b"' },
+      { input: '"' },
     ];
 
     for (const testCase of testCases) {
@@ -146,6 +148,8 @@ describe("destr", () => {
       { input: "[1,2,3]?", output: "Unexpected non-whitespace character" },
       { input: "invalid JSON text", output: "Invalid JSON" },
       { input: ' "Invalid', output: "Unterminated string in JSON at position" },
+      { input: '"a", "b"', output: "Unexpected non-whitespace character" },
+      { input: '"', output: "Unterminated string in JSON at position" },
     ];
 
     for (const testCase of testCases) {
